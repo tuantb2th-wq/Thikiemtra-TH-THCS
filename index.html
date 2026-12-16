@@ -5223,7 +5223,8 @@ function parseAiQuestionPromptSpec(desc, grade, subject, purpose, cognitiveMix, 
     const mPart3 = cleanedForCount.match(/phần\s*(?:iii|3)\b[^\d\n]{0,18}?(\d+)\s*câu/);
     const mPart4 = cleanedForCount.match(/phần\s*(?:iv|4)\b[^\d\n]{0,18}?(\d+)\s*câu/);
 
-    const mP1 = cleanedForCount.match(/(\d+)\s*câu(?:\s*hỏi)?(?:\s*trắc\s*nghiệm)?\s*(?:một\s*lựa\s*chọn|1\s*lựa\s*chọn|nhiều\s*lựa\s*chọn|đọc\s*hiểu|tn\b|trắc\s*nghiệm)/);
+    const mP1 = cleanedForCount.match(/(\d+)\s*câu(?:\s*hỏi)?(?:\s*trắc\s*nghiệm)?\s*(?:một\s*lựa\s*chọn|1\s*lựa\s*chọn|nhiều\s*lựa\s*chọn|1\s*đáp\s*án|một\s*đáp\s*án|a\s*\/\s*b\s*\/\s*c\s*\/\s*d|abcd|đọc\s*hiểu|tn\b|trắc\s*nghiệm)/)
+        || cleanedForCount.match(/(\d+)\s*câu\s*trắc\s*nghiệm(?!\s*(?:đúng|sai|trả\s*lời\s*ngắn|điền))/);
     const mP2 = cleanedForCount.match(/(\d+)\s*câu(?:\s*hỏi)?(?:\s*trắc\s*nghiệm)?\s*(?:đúng\s*\/\s*sai|đúng\s*sai|đs\b)/);
     const mP3 = cleanedForCount.match(/(\d+)\s*câu(?:\s*hỏi)?\s*(?:trả\s*lời\s*ngắn|điền\s*số|điền\s*từ|tự\s*luận\s*ngắn)/);
     const mP4 = cleanedForCount.match(/(\d+)\s*(?:câu(?:\s*hỏi)?|đề|bài|chủ\s*đề)\s*(?:viết\s*đoạn|kiểm\s*tra\s*viết|làm\s*văn|tập\s*làm\s*văn|viết\s*văn)/);
@@ -5677,10 +5678,18 @@ const KNTT_CURRICULUM_BANK = {
                 { q: "What is the weather _____ today? — It is sunny and warm.", opts: ["like", "look", "is", "are"], ans: "like" },
                 { q: "There _____ twenty-five students in my class.", opts: ["are", "is", "am", "be"], ans: "are" },
                 { q: "Can you swim? — No, I _____.", opts: ["can't", "don't", "am not", "isn't"], ans: "can't" },
-                { q: "Odd one out (Chọn từ khác loại):", opts: ["notebook", "father", "mother", "sister"], ans: "notebook" },
+                { q: "Odd one out:", opts: ["notebook", "father", "mother", "sister"], ans: "notebook" },
                 { q: "We often visit our grandparents _____ Sundays.", opts: ["on", "in", "at", "to"], ans: "on" },
                 { q: "What is your favourite _____? — I like tigers and elephants.", opts: ["animal", "colour", "season", "subject"], ans: "animal" },
-                { q: "Nam is _____ than his younger sister.", opts: ["taller", "tall", "tallest", "more tall"], ans: "taller" }
+                { q: "Nam is _____ than his younger sister.", opts: ["taller", "tall", "tallest", "more tall"], ans: "taller" },
+                { q: "_____ is your school? — It's in Tan Long.", opts: ["Where", "What", "Who", "When"], ans: "Where" },
+                { q: "I like _____ cartoons in my free time.", opts: ["watching", "watch", "watches", "watched"], ans: "watching" },
+                { q: "There is a big library _____ our school.", opts: ["in", "on", "under", "next"], ans: "in" },
+                { q: "_____ is your favourite colour? — It's yellow.", opts: ["What", "Where", "Who", "How"], ans: "What" },
+                { q: "They _____ to the park yesterday afternoon.", opts: ["walked", "walk", "walks", "walking"], ans: "walked" },
+                { q: "Would you like some milk? — No, _____.", opts: ["thank you", "I don't", "I am", "please do"], ans: "thank you" },
+                { q: "My father is a _____. He works on a farm.", opts: ["farmer", "teacher", "doctor", "singer"], ans: "farmer" },
+                { q: "We have English _____ Monday and Wednesday.", opts: ["on", "in", "at", "from"], ans: "on" }
             ],
             tfs: [
                 {
@@ -5730,7 +5739,21 @@ const KNTT_CURRICULUM_BANK = {
                 { q: "Would you mind _____ the window? It is quite hot in here.", opts: ["opening", "open", "to open", "opened"], ans: "opening" },
                 { q: "She suggested _____ a picnic by the lotus pond this Sunday.", opts: ["having", "have", "to have", "had"], ans: "having" },
                 { q: "The more carefully you revise, _____ results you will achieve.", opts: ["the better", "better", "the best", "more good"], ans: "the better" },
-                { q: "A new bridge _____ across the river next year.", opts: ["will be built", "will build", "is building", "built"], ans: "will be built" }
+                { q: "A new bridge _____ across the river next year.", opts: ["will be built", "will build", "is building", "built"], ans: "will be built" },
+                { q: "Hoa is interested in _____ folk songs and traditional games.", opts: ["learning", "learn", "learned", "to learn"], ans: "learning" },
+                { q: "People in rural areas often earn their living by _____ rice and fruit.", opts: ["growing", "making", "doing", "playing"], ans: "growing" },
+                { q: "Unless we save energy now, electricity bills _____ higher next month.", opts: ["will become", "become", "became", "would become"], ans: "will become" },
+                { q: "The museum _____ we visited last week has many ancient artifacts.", opts: ["which", "who", "whom", "whose"], ans: "which" },
+                { q: "Nam asked his teacher how he _____ improve his English pronunciation.", opts: ["could", "can", "will", "shall"], ans: "could" },
+                { q: "Air pollution in big cities is getting _____ due to heavy traffic.", opts: ["worse", "bad", "worst", "more badly"], ans: "worse" },
+                { q: "Lan promised she _____ late for the review session again.", opts: ["wouldn't be", "won't be", "isn't", "wasn't"], ans: "wouldn't be" },
+                { q: "Let's _____ off unnecessary lights when we leave the room.", opts: ["turn", "switch", "put", "take"], ans: "turn" },
+                { q: "A lot of green trees _____ along the street last spring.", opts: ["were planted", "planted", "are planted", "were planting"], ans: "were planted" },
+                { q: "Choose the word whose underlined part is pronounced differently: c<u>a</u>ke, m<u>a</u>ke, c<u>a</u>t, l<u>a</u>ke.", opts: ["cat", "cake", "make", "lake"], ans: "cat" },
+                { q: "Choose the word with a different stress pattern:", opts: ["beautiful", "important", "delicious", "tradition"], ans: "beautiful" },
+                { q: "What does this sign mean at a school gate? 'NO PARKING IN FRONT OF THE GATE.'", opts: ["You must not park your vehicle here.", "You can park here for two hours.", "Vehicles must speed up here.", "Parking is free all day."], ans: "You must not park your vehicle here." },
+                { q: "Tom: 'Congratulations on winning the first prize!' — Mai: '_____'", opts: ["Thank you so much!", "Yes, I'd love to.", "Not at all.", "I'm sorry to hear that."], ans: "Thank you so much!" },
+                { q: "We are looking forward to _____ the final exam results.", opts: ["receiving", "receive", "received", "be received"], ans: "receiving" }
             ],
             tfs: [
                 {
@@ -5947,22 +5970,40 @@ function buildGeneratedQuestionsFromDescription(spec, grade, subject) {
         const subMap = KNTT_CURRICULUM_BANK[subject] || KNTT_CURRICULUM_BANK["Ngữ văn"];
         const bank = subMap[grade] || subMap["Khối 4"] || subMap["Khối 8"] || subMap["DEFAULT"] || KNTT_CURRICULUM_BANK["Ngữ văn"]["DEFAULT"];
         const uniqueMcqs = shuffle(bank.mcqs);
-        const maxP1 = Math.min(spec.p1Count, uniqueMcqs.length);
-
-        for (let i = 0; i < maxP1; i++) {
-            const tpl = uniqueMcqs[i];
-            const prefix = i === 0 ? `${bank.passage}\n\n` : `(Dựa vào đoạn đọc hiểu trên) `;
-            out.push({
-                q_id: `Q_AI_${stamp}_P1_${i + 1}`,
-                level: activeLevelTab,
-                grade,
-                subject,
-                lesson_name: lessonName,
-                part: 1,
-                q: `${prefix}${tpl.q}`,
-                opts: ensureUniqueOptions(tpl.opts, tpl.ans),
-                ans: tpl.ans
-            });
+        for (let i = 0; i < spec.p1Count; i++) {
+            if (i < uniqueMcqs.length) {
+                const tpl = uniqueMcqs[i];
+                const prefix = i === 0 ? `${bank.passage}\n\n` : `(Dựa vào đoạn đọc hiểu trên) `;
+                out.push({
+                    q_id: `Q_AI_${stamp}_P1_${i + 1}`,
+                    level: activeLevelTab,
+                    grade,
+                    subject,
+                    lesson_name: lessonName,
+                    part: 1,
+                    q: `${prefix}${tpl.q}`,
+                    opts: ensureUniqueOptions(tpl.opts, tpl.ans),
+                    ans: tpl.ans
+                });
+            } else {
+                const idxNum = i + 1;
+                const ansText = `Đọc kĩ ngữ liệu, xác định đúng nội dung và biện pháp nghệ thuật theo chuẩn ${subject} ${grade} (KNTT)`;
+                out.push({
+                    q_id: `Q_AI_${stamp}_P1_${idxNum}`,
+                    level: activeLevelTab,
+                    grade,
+                    subject,
+                    lesson_name: lessonName,
+                    part: 1,
+                    q: `Câu ${idxNum} (${subject} ${grade} - KNTT)${topicHint}: Nhận định nào sau đây thể hiện đúng yêu cầu đọc hiểu văn bản?`,
+                    opts: ensureUniqueOptions([
+                        "Suy diễn chủ quan không dựa vào chi tiết trong văn bản",
+                        "Bỏ qua ngữ cảnh và mục đích giao tiếp của đoạn trích",
+                        "Nhầm lẫn giữa các biện pháp tu từ và từ loại cơ bản"
+                    ], ansText),
+                    ans: ansText
+                });
+            }
         }
 
         const tfPool = shuffle(bank.tfs || []);
@@ -6055,19 +6096,28 @@ function buildGeneratedQuestionsFromDescription(spec, grade, subject) {
             picked = generateDynamicMathMcq(activeLevelTab, usedQuestions);
         }
         if (!picked) {
-            // Sinh câu hỏi vận dụng bám sát môn & yêu cầu prompt của giáo viên khi giáo viên yêu cầu số lượng lớn
-            const idxNum = i + 1;
-            const qText = `[${subject} ${grade} - KNTT${topicHint}] Câu trắc nghiệm vận dụng số ${idxNum}: Nhận định nào sau đây đúng nhất theo chuẩn kiến thức sách giáo khoa Kết nối tri thức với cuộc sống?`;
-            const ansText = `Vận dụng đúng quy tắc, công thức và khái niệm trọng tâm trong SGK ${subject} ${grade} (KNTT)`;
-            picked = {
-                q: qText,
-                opts: ensureUniqueOptions([
-                    "Bỏ qua điều kiện xác định và đơn vị đo khi giải quyết vấn đề",
-                    "Chỉ áp dụng máy móc mà không kiểm tra lại kết quả bài toán",
-                    "Nhầm lẫn giữa các khái niệm cơ bản của bài học"
-                ], ansText),
-                ans: ansText
-            };
+            if (subject === "Tiếng Anh") {
+                const enBank = KNTT_CURRICULUM_BANK["Tiếng Anh"][activeLevelTab]?.mcqs || [];
+                const extraEn = enBank[i % enBank.length] || {
+                    q: "Choose the correct answer to complete the sentence: 'Practice _____ makes perfect.'",
+                    opts: ["makes", "make", "making", "made"],
+                    ans: "makes"
+                };
+                picked = { q: extraEn.q, opts: ensureUniqueOptions(extraEn.opts, extraEn.ans), ans: extraEn.ans };
+            } else {
+                const idxNum = i + 1;
+                const qText = `Câu ${idxNum} (${subject} ${grade} - KNTT): Cách làm nào dưới đây đúng với yêu cầu cần đạt của môn ${subject} ${grade}?`;
+                const ansText = `Đọc kĩ đề bài, vận dụng đúng kiến thức và phương pháp của môn ${subject} ${grade}`;
+                picked = {
+                    q: qText,
+                    opts: ensureUniqueOptions([
+                        "Làm vội vàng, không kiểm tra lại kết quả",
+                        "Áp dụng sai quy tắc hoặc đơn vị của bài học",
+                        "Làm qua loa, không bám sát yêu cầu đề bài"
+                    ], ansText),
+                    ans: ansText
+                };
+            }
         }
         out.push({
             q_id: `Q_AI_${stamp}_P1_${i + 1}`,
@@ -6095,6 +6145,22 @@ function buildGeneratedQuestionsFromDescription(spec, grade, subject) {
                 q: tfPool[i].q,
                 items: tfPool[i].items
             });
+        } else if (subject === "Tiếng Anh") {
+            out.push({
+                q_id: `Q_AI_${stamp}_P2_${i + 1}`,
+                level: activeLevelTab,
+                grade,
+                subject,
+                lesson_name: lessonName,
+                part: 2,
+                q: `Decide whether the following statements about English learning (${grade} — KNTT) are True (Đúng) or False (Sai):`,
+                items: [
+                    { text: "Practicing English regularly helps improve vocabulary and grammar.", ans: true },
+                    { text: "Reading short passages carefully helps find correct information.", ans: true },
+                    { text: "Grammar rules never change regardless of verb tense.", ans: false },
+                    { text: "Checking answers before submitting helps avoid careless mistakes.", ans: true }
+                ]
+            });
         } else {
             out.push({
                 q_id: `Q_AI_${stamp}_P2_${i + 1}`,
@@ -6103,12 +6169,12 @@ function buildGeneratedQuestionsFromDescription(spec, grade, subject) {
                 subject,
                 lesson_name: lessonName,
                 part: 2,
-                q: `Câu ${i + 1} — Xét tính Đúng (Đ) hoặc Sai (S) của các khẳng định sau (${subject} ${grade} — KNTT)${topicHint}:`,
+                q: `Câu ${i + 1} — Xét tính Đúng (Đ) hoặc Sai (S) của các khẳng định sau (${subject} ${grade} — KNTT):`,
                 items: [
                     { text: `Kiến thức trọng tâm bám sát chương trình ${subject} ${grade} (Kết nối tri thức).`, ans: true },
-                    { text: `Cần kiểm tra kỹ điều kiện của bài toán trước khi kết luận.`, ans: true },
-                    { text: `Có thể bỏ qua đơn vị đo chuẩn trong mọi bài toán thực tế.`, ans: false },
-                    { text: `Vận dụng linh hoạt lí thuyết vào thực tiễn giúp giải quyết tốt yêu cầu bài học.`, ans: true }
+                    { text: `Cần kiểm tra kỹ điều kiện trước khi kết luận.`, ans: true },
+                    { text: `Có thể bỏ qua quy tắc cơ bản trong mọi tình huống.`, ans: false },
+                    { text: `Vận dụng kiến thức vào thực tế giúp giải quyết tốt yêu cầu bài học.`, ans: true }
                 ]
             });
         }
@@ -6143,6 +6209,9 @@ function buildGeneratedQuestionsFromDescription(spec, grade, subject) {
 
     for (let i = 0; i < spec.p4Count; i++) {
         const targetWords = activeLevelTab === "TIEU_HOC" ? 120 : 200;
+        const essayQ = subject === "Tiếng Anh"
+            ? `Write a short paragraph (about ${activeLevelTab === "TIEU_HOC" ? 60 : 100} words) in English about your study habits and how you practice English (${grade} — KNTT).`
+            : `Viết một đoạn văn (khoảng ${targetWords} chữ) trình bày hiểu biết hoặc vận dụng thực tiễn kiến thức môn ${subject} (${grade} — Kết nối tri thức với cuộc sống).`;
         out.push({
             q_id: `Q_AI_${stamp}_P4_${i + 1}`,
             level: activeLevelTab,
@@ -6150,7 +6219,7 @@ function buildGeneratedQuestionsFromDescription(spec, grade, subject) {
             subject,
             lesson_name: lessonName,
             part: 5,
-            q: `Viết một đoạn văn (khoảng ${targetWords} chữ) trình bày hiểu biết hoặc vận dụng thực tiễn kiến thức môn ${subject} (${grade} — Kết nối tri thức với cuộc sống)${topicHint}.`,
+            q: essayQ,
             targetWords,
             keywords: ["ý nghĩa", "thực tiễn", "ứng dụng", "bài học"],
             rubric: `Hình thức 1 đoạn văn (~${targetWords} chữ), nội dung mạch lạc, chuẩn chính tả.`
