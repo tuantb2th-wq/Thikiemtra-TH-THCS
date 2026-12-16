@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Cổng Khảo Thí, Ôn Tập & Dạy Học Trực Tuyến Liên Cấp (Tiểu học & THCS) - KNTT (v17.30)</title>
+    <title>Cổng Khảo Thí, Ôn Tập & Dạy Học Trực Tuyến Liên Cấp (Tiểu học & THCS) - KNTT (v17.31)</title>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js"></script>
@@ -651,7 +651,8 @@
                     <option value="2025-2026">2025-2026</option>
                     <option value="2026-2027" selected>2026-2027</option>
                 </select>
-                <select id="active-semester" style="width:auto; padding:3px 7px; font-size:0.8rem; border-radius:7px; background:#0f172a; color:#f8fafc; border:1px solid #38bdf8;" onchange="refreshAllViews()">
+                <select id="active-semester" style="width:auto; padding:3px 7px; font-size:0.8rem; border-radius:7px; background:#0f172a; color:#f8fafc; border:1px solid #38bdf8;" onchange="onSemesterFilterChange()">
+                    <option value="ALL">Tất cả học kỳ</option>
                     <option value="HK1">Học kỳ 1</option>
                     <option value="HK2" selected>Học kỳ 2</option>
                     <option value="ON_THI_9">Ôn thi TN Lớp 9</option>
@@ -2616,7 +2617,7 @@ const AI_ENGLISH_RANDOM_POOL = {
 // =========================================================================
 // 3. CƠ SỞ DỮ LIỆU CỤC BỘ & ĐỒNG BỘ SUPABASE
 // =========================================================================
-const DB_KEY = "LIEN_CAP_TH_THCS_KNTT_PORTAL_V16_FORMULA_VERIFIED";
+const DB_KEY = "LIEN_CAP_TH_THCS_KNTT_PORTAL_V17_SEMESTER_FILTER";
 const SAVED_TEACHER_LOGIN_KEY = "LIEN_CAP_SAVED_TEACHER_ACCOUNT_V1";
 
 const INITIAL_DB = {
@@ -2658,6 +2659,47 @@ const INITIAL_DB = {
     customQuestions: [],
     hiddenLessons: [],
     exams: [
+        // === ĐỀ MẪU HỌC KỲ 1 (TIỂU HỌC & THCS - KNTT) ===
+        {
+            exam_id: "EX_TOAN_HK1_K4",
+            title: "[Toán - Học kì 1 | Khối 4 KNTT] Ôn tập Số tự nhiên, Phép tính & Đơn vị đo",
+            level: "TIEU_HOC", grade: "Khối 4", subject: "Toán",
+            school_year: "2026-2027", semester: "HK1",
+            target_classes: ["4A1"],
+            selected_lessons: ["[Khối 4 - Toán KNTT] Chuyên đề 1: Số tự nhiên, Phép tính & Đơn vị đo"],
+            duration_min: 35, p1_count: 3, p1_points: 5, p2_count: 1, p2_points: 3, p3_count: 1, p3_points: 2, p4_count: 0, p4_points: 0,
+            attempt_mode: "multiple", max_violations: 3, allow_review: true, created_at: "15/11/2026"
+        },
+        {
+            exam_id: "EX_TOAN_HK1_K8",
+            title: "[Toán - Học kì 1 | Khối 8 KNTT] Đa thức, Hằng đẳng thức & Phân thức đại số",
+            level: "THCS", grade: "Khối 8", subject: "Toán",
+            school_year: "2026-2027", semester: "HK1",
+            target_classes: ["8A1"],
+            selected_lessons: ["[Khối 8 - Toán KNTT] Chuyên đề 1: Đa thức, Hằng đẳng thức & Phân thức đại số"],
+            duration_min: 45, p1_count: 2, p1_points: 4, p2_count: 1, p2_points: 4, p3_count: 1, p3_points: 2, p4_count: 0, p4_points: 0,
+            attempt_mode: "multiple", max_violations: 3, allow_review: true, created_at: "15/11/2026"
+        },
+        {
+            exam_id: "EX_TOAN_HK1_K9",
+            title: "[Toán - Học kì 1 | Khối 9 KNTT] Căn thức bậc hai, Phương trình & Hệ phương trình",
+            level: "THCS", grade: "Khối 9", subject: "Toán",
+            school_year: "2026-2027", semester: "HK1",
+            target_classes: ["9A1", "9A2"],
+            selected_lessons: ["[Khối 9 - Toán KNTT] Chuyên đề 1 (Ôn thi TN): Căn thức, Phương trình & Hệ phương trình"],
+            duration_min: 60, p1_count: 3, p1_points: 4, p2_count: 1, p2_points: 3, p3_count: 2, p3_points: 3, p4_count: 0, p4_points: 0,
+            attempt_mode: "multiple", max_violations: 3, allow_review: true, created_at: "20/11/2026"
+        },
+        {
+            exam_id: "EX_VAN_HK1_K9",
+            title: "[Ngữ văn - Học kì 1 | Khối 9 KNTT] Đọc hiểu Nghị luận & Viết đoạn văn về Tinh thần tự học",
+            level: "THCS", grade: "Khối 9", subject: "Ngữ văn",
+            school_year: "2026-2027", semester: "HK1",
+            target_classes: ["9A1", "9A2"],
+            selected_lessons: ["[Khối 9 - Ngữ văn KNTT] Đề 1 (Ôn thi TN Sở GD&ĐT Đồng Tháp): Tinh thần tự học & Vượt khó"],
+            duration_min: 60, p1_count: 2, p1_points: 2, p2_count: 1, p2_points: 2, p3_count: 0, p3_points: 0, p4_count: 1, p4_points: 6,
+            attempt_mode: "multiple", max_violations: 3, allow_review: true, created_at: "22/11/2026"
+        },
         // === ĐỀ MẪU KHỐI 4 (TOÁN, TIẾNG VIỆT, TIẾNG ANH - KNTT) ===
         {
             exam_id: "EX_TOAN_M1_K4",
@@ -3066,6 +3108,51 @@ function getClassLevelInfo(className) {
     };
 }
 
+function getSelectedSchoolYear() {
+    const el = document.getElementById("active-school-year");
+    return el ? el.value : "2026-2027";
+}
+
+function getSelectedSemester() {
+    const el = document.getElementById("active-semester");
+    return el ? el.value : "HK2";
+}
+
+function getSemesterLabel(sem) {
+    if (sem === "HK1") return "Học kỳ 1";
+    if (sem === "HK2") return "Học kỳ 2";
+    if (sem === "ON_THI_9") return "Ôn thi TN Lớp 9";
+    return "Tất cả học kỳ";
+}
+
+function inferItemSemester(item) {
+    if (!item) return "HK2";
+    if (item.semester) return String(item.semester);
+    const txt = `${item.title || ""} ${item.topic || ""} ${item.exam_title || ""} ${(item.selected_lessons || []).join(" ")}`.toLowerCase();
+    if (/ôn\s*thi\s*(tn|tốt\s*nghiệp)|tuyển\s*sinh\s*(lớp\s*)?10|_tn9_/i.test(txt)) return "ON_THI_9";
+    if (/học\s*k[ìỳ]\s*1|hk\s*1|_hk1/i.test(txt)) return "HK1";
+    if (/học\s*k[ìỳ]\s*2|hk\s*2|_hk2/i.test(txt)) return "HK2";
+    if (String(item.grade || "").trim() === "Khối 9" && String(item.exam_id || "").includes("TN9")) return "ON_THI_9";
+    return "HK2";
+}
+
+function matchesActivePeriod(item) {
+    const selYear = getSelectedSchoolYear();
+    const selSem = getSelectedSemester();
+    const itemYear = item && item.school_year ? String(item.school_year) : "2026-2027";
+    if (selYear && itemYear !== selYear) return false;
+    if (!selSem || selSem === "ALL") return true;
+    const itemSem = inferItemSemester(item);
+    return itemSem === selSem;
+}
+
+function onSemesterFilterChange() {
+    refreshAllViews();
+    const sem = getSelectedSemester();
+    const yr = getSelectedSchoolYear();
+    showToast(`📅 Đang lọc dữ liệu năm học ${yr} • ${getSemesterLabel(sem)}`);
+}
+
 // =========================================================================
 // 4. CHUYỂN ĐỔI 2 TAB CẤP HỌC: TIỂU HỌC (1-5) & THCS (6-9)
 // =========================================================================
@@ -3328,11 +3415,28 @@ async function sbUpsertRows(tableName, rows, onConflict = "") {
     if (!rows || !rows.length) return false;
     try {
         const q = onConflict ? `?on_conflict=${encodeURIComponent(onConflict)}` : "";
-        const resp = await fetch(`${getSupabaseRestBase()}${tableName}${q}`, {
+        const url = `${getSupabaseRestBase()}${tableName}${q}`;
+        let resp = await fetch(url, {
             method: "POST",
             headers: sbHeaders(true),
             body: JSON.stringify(rows)
         });
+        if (!resp.ok) {
+            // Fallback nếu bảng Supabase chưa thêm cột school_year / semester / p5_count / p5_points
+            const stripped = rows.map(r => {
+                const copy = { ...r };
+                delete copy.school_year;
+                delete copy.semester;
+                delete copy.p5_count;
+                delete copy.p5_points;
+                return copy;
+            });
+            resp = await fetch(url, {
+                method: "POST",
+                headers: sbHeaders(true),
+                body: JSON.stringify(stripped)
+            });
+        }
         return resp.ok;
     } catch (e) {
         return false;
@@ -3396,28 +3500,36 @@ async function syncAllFromSupabase(silent = true) {
         connectedTables++;
         const mapEx = new Map();
         (db.exams || []).forEach(e => mapEx.set(e.exam_id, e));
-        examRows.forEach(r => mapEx.set(r.exam_id, {
-            exam_id: r.exam_id,
-            title: r.title,
-            level: r.level || "THCS",
-            grade: r.grade || "Khối 9",
-            subject: r.subject || "Toán",
-            target_classes: Array.isArray(r.target_classes) ? r.target_classes : [],
-            selected_lessons: Array.isArray(r.selected_lessons) ? r.selected_lessons : [],
-            duration_min: Number(r.duration_min) || 45,
-            p1_count: Number(r.p1_count) || 0,
-            p1_points: Number(r.p1_points) || 0,
-            p2_count: Number(r.p2_count) || 0,
-            p2_points: Number(r.p2_points) || 0,
-            p3_count: Number(r.p3_count) || 0,
-            p3_points: Number(r.p3_points) || 0,
-            p4_count: Number(r.p4_count) || 0,
-            p4_points: Number(r.p4_points) || 0,
-            attempt_mode: r.attempt_mode || "multiple",
-            max_violations: Number(r.max_violations) || 3,
-            allow_review: r.allow_review !== false,
-            created_at: r.created_at || ""
-        }));
+        examRows.forEach(r => {
+            const prev = mapEx.get(r.exam_id) || {};
+            mapEx.set(r.exam_id, {
+                ...prev,
+                exam_id: r.exam_id,
+                title: r.title,
+                level: r.level || prev.level || "THCS",
+                grade: r.grade || prev.grade || "Khối 9",
+                subject: r.subject || prev.subject || "Toán",
+                school_year: r.school_year || prev.school_year || "2026-2027",
+                semester: r.semester || prev.semester || inferItemSemester(r),
+                target_classes: Array.isArray(r.target_classes) ? r.target_classes : (prev.target_classes || []),
+                selected_lessons: Array.isArray(r.selected_lessons) ? r.selected_lessons : (prev.selected_lessons || []),
+                duration_min: Number(r.duration_min) || 45,
+                p1_count: Number(r.p1_count) || 0,
+                p1_points: Number(r.p1_points) || 0,
+                p2_count: Number(r.p2_count) || 0,
+                p2_points: Number(r.p2_points) || 0,
+                p3_count: Number(r.p3_count) || 0,
+                p3_points: Number(r.p3_points) || 0,
+                p4_count: Number(r.p4_count) || 0,
+                p4_points: Number(r.p4_points) || 0,
+                p5_count: Number(r.p5_count) || prev.p5_count || 0,
+                p5_points: Number(r.p5_points) || prev.p5_points || 0,
+                attempt_mode: r.attempt_mode || "multiple",
+                max_violations: Number(r.max_violations) || 3,
+                allow_review: r.allow_review !== false,
+                created_at: r.created_at || prev.created_at || ""
+            });
+        });
         db.exams = Array.from(mapEx.values());
     }
 
@@ -3447,16 +3559,22 @@ async function syncAllFromSupabase(silent = true) {
         connectedTables++;
         const mapSp = new Map();
         (db.studyPlans || []).forEach(s => mapSp.set(s.plan_id, s));
-        studyRows.forEach(r => mapSp.set(r.plan_id, {
-            plan_id: r.plan_id,
-            level: isGradeInLevel(r.grade, "TIEU_HOC") ? "TIEU_HOC" : "THCS",
-            grade: r.grade,
-            subject: r.subject,
-            class_name: r.class_name,
-            topic: r.topic,
-            summary: r.summary,
-            created_at: r.created_at || ""
-        }));
+        studyRows.forEach(r => {
+            const prev = mapSp.get(r.plan_id) || {};
+            mapSp.set(r.plan_id, {
+                ...prev,
+                plan_id: r.plan_id,
+                level: isGradeInLevel(r.grade, "TIEU_HOC") ? "TIEU_HOC" : "THCS",
+                grade: r.grade,
+                subject: r.subject,
+                school_year: r.school_year || prev.school_year || "2026-2027",
+                semester: r.semester || prev.semester || inferItemSemester(r),
+                class_name: r.class_name,
+                topic: r.topic,
+                summary: r.summary,
+                created_at: r.created_at || ""
+            });
+        });
         db.studyPlans = Array.from(mapSp.values());
     }
 
@@ -3480,13 +3598,17 @@ async function syncAllFromSupabase(silent = true) {
         (db.submissions || []).forEach(s => mapSub.set(s.sub_id, s));
         subRows.forEach(r => {
             const det = r.details || {};
+            const prev = mapSub.get(r.sub_id) || {};
             mapSub.set(r.sub_id, {
+                ...prev,
                 sub_id: r.sub_id,
                 exam_id: r.exam_id,
                 exam_title: r.exam_title,
                 level: r.level || getClassLevelInfo(r.class_name).level,
                 grade: r.grade || getClassLevelInfo(r.class_name).grade,
                 subject: r.subject,
+                school_year: r.school_year || det.school_year || prev.school_year || "2026-2027",
+                semester: r.semester || det.semester || prev.semester || inferItemSemester(r),
                 username: r.username,
                 full_name: r.full_name,
                 class_name: r.class_name,
@@ -3499,7 +3621,8 @@ async function syncAllFromSupabase(silent = true) {
                 p1Details: det.p1Details || [],
                 p2Details: det.p2Details || [],
                 p3Details: det.p3Details || [],
-                vanDetails: det.vanDetails || []
+                vanDetails: det.vanDetails || [],
+                clusterDetails: det.clusterDetails || []
             });
         });
         db.submissions = Array.from(mapSub.values());
@@ -3698,6 +3821,9 @@ function enterStudentPortal() {
 
     switchStudentTab("exams");
     refreshAllStudentViews();
+    syncAllFromSupabase(true).then(() => {
+        if (currentUser && currentUser.role === "student") refreshAllStudentViews();
+    });
 }
 
 function refreshAllStudentViews() {
@@ -3718,6 +3844,8 @@ function switchStudentTab(tab) {
 }
 
 function filterStudentExamsGrade9Only() {
+    const semSel = document.getElementById("active-semester");
+    if (semSel) semSel.value = "ON_THI_9";
     document.getElementById("st-exam-grade-filter").value = "Khối 9";
     document.getElementById("st-exam-mode-filter").value = "grad9";
     switchStudentTab("exams");
@@ -3731,9 +3859,10 @@ function renderStudentExamsList() {
     const modeFilter = document.getElementById("st-exam-mode-filter").value;
     const myClass = String(currentUser.class_name || "").trim().toLowerCase();
 
-    // Chỉ lấy đề thuộc đúng cấp học của học sinh (Tiểu học chỉ thấy đề Tiểu học, THCS chỉ thấy đề THCS)
+    // Chỉ lấy đề thuộc đúng cấp học của học sinh & đúng năm học / học kỳ đang chọn
     let list = (db.exams || []).filter(ex => {
         if (ex.level !== currentUser.level) return false;
+        if (!matchesActivePeriod(ex)) return false;
         const targets = (ex.target_classes || []).map(c => String(c).trim().toLowerCase());
         const classOrGradeMatch = targets.includes("tất cả") || targets.includes(myClass) || ex.grade === currentUser.grade || Boolean(gradeFilter);
         if (!classOrGradeMatch) return false;
@@ -3765,6 +3894,7 @@ function renderStudentExamsList() {
                     <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:5px;">
                         <span class="badge ${ex.level === "TIEU_HOC" ? "badge-primary-lvl" : "badge-info"}">${ex.level === "TIEU_HOC" ? "🎒 Tiểu học" : "📘 THCS"} • ${esc(ex.grade)}</span>
                         <span class="badge badge-ok">Môn ${esc(ex.subject)} (KNTT)</span>
+                        <span class="badge badge-purple">📅 ${esc(getSemesterLabel(inferItemSemester(ex)))}</span>
                         ${ex.grade === "Khối 9" ? `<span class="badge badge-warn">🎯 Ôn thi Tốt nghiệp Lớp 9</span>` : ""}
                         ${ex.is_pdf_exam ? `<span class="badge badge-danger">📄 Đề PDF gốc</span>` : ""}${isVanEssay ? `<span class="badge badge-purple">✍️ Có viết đoạn AI chấm</span>` : ""}
                         <span class="badge ${ex.attempt_mode === "multiple" ? "badge-info" : "badge-danger"}">${ex.attempt_mode === "multiple" ? "🔄 Ôn tập nhiều lần" : "🔒 Kiểm tra 1 lần"}</span>
@@ -4414,6 +4544,8 @@ function submitCurrentExam(reasonText) {
         level: exam.level,
         grade: exam.grade,
         subject: exam.subject,
+        school_year: exam.school_year || getSelectedSchoolYear(),
+        semester: exam.semester || inferItemSemester(exam),
         username: currentUser.username,
         full_name: currentUser.full_name,
         class_name: currentUser.class_name,
@@ -4431,7 +4563,11 @@ function submitCurrentExam(reasonText) {
     saveDB(db);
     sbUpsertRows("submissions", [{
         ...subRecord,
-        details: { p1Details, p2Details, p3Details, vanDetails, clusterDetails }
+        details: {
+            school_year: subRecord.school_year,
+            semester: subRecord.semester,
+            p1Details, p2Details, p3Details, vanDetails, clusterDetails
+        }
     }], "sub_id");
 
     activeExamState = null;
@@ -4455,7 +4591,7 @@ function submitCurrentExam(reasonText) {
 
 function renderStudentHistoryList() {
     const area = document.getElementById("st-history-list");
-    const list = (db.submissions || []).filter(s => s.username === currentUser.username);
+    const list = (db.submissions || []).filter(s => s.username === currentUser.username && matchesActivePeriod(s));
     if (!list.length) {
         area.innerHTML = `<p class="muted">Bạn chưa nộp bài kiểm tra nào.</p>`;
         return;
@@ -4659,11 +4795,14 @@ function saveStudentSelfSchedule() {
 
     if (!studyDate || !topic) return showToast("⚠️ Em hãy chọn ngày ôn tập và nhập nội dung cần luyện nhé!", true);
 
+    const curStSchSem = getSelectedSemester();
     const item = {
         sch_id: "SCH_ST_" + Date.now(),
         level: currentUser.level,
         grade: currentUser.grade,
         subject: subj,
+        school_year: getSelectedSchoolYear(),
+        semester: curStSchSem === "ALL" ? "HK2" : curStSchSem,
         class_name: currentUser.class_name,
         owner_username: currentUser.username,
         study_date: studyDate,
@@ -4695,6 +4834,7 @@ function renderStudentScheduleList() {
     const myClass = String(currentUser.class_name || "").toLowerCase();
     const list = (db.reviewSchedules || []).filter(s => {
         if (s.level && s.level !== currentUser.level) return false;
+        if (!matchesActivePeriod(s)) return false;
         if (s.owner_username) return s.owner_username === currentUser.username;
         const c = String(s.class_name || "").toLowerCase();
         return c.includes("tất cả") || c.includes(myClass) || s.grade === currentUser.grade;
@@ -4751,6 +4891,7 @@ function renderStudentStudyPlans() {
     const myClass = String(currentUser.class_name || "").toLowerCase();
     const list = (db.studyPlans || []).filter(p => {
         if (p.level && p.level !== currentUser.level) return false;
+        if (!matchesActivePeriod(p)) return false;
         if (subjFilter && p.subject !== subjFilter) return false;
         const c = String(p.class_name || "").toLowerCase();
         return c.includes("tất cả") || c.includes(myClass) || p.grade === currentUser.grade;
@@ -4784,6 +4925,9 @@ function enterTeacherPortal() {
     configureTeacherControlsForLevel(activeLevelTab);
     switchTeacherGroup("exam");
     refreshAllTeacherViews();
+    syncAllFromSupabase(true).then(() => {
+        if (currentUser && currentUser.role === "teacher") refreshAllTeacherViews();
+    });
 }
 
 function configureTeacherControlsForLevel(level) {
@@ -4892,10 +5036,10 @@ function switchTeacherTab(tab) {
 }
 
 function renderTeacherOverviewStats() {
-    const levelExams = (db.exams || []).filter(e => e.level === activeLevelTab);
+    const levelExams = (db.exams || []).filter(e => e.level === activeLevelTab && matchesActivePeriod(e));
     const levelQuestions = getAllQuestions().filter(q => q.level === activeLevelTab);
     const levelStudents = (db.users || []).filter(u => u.role === "student" && isClassInLevel(u.class_name, activeLevelTab));
-    const levelSubs = (db.submissions || []).filter(s => (s.level || getClassLevelInfo(s.class_name).level) === activeLevelTab);
+    const levelSubs = (db.submissions || []).filter(s => (s.level || getClassLevelInfo(s.class_name).level) === activeLevelTab && matchesActivePeriod(s));
 
     document.getElementById("tv-portal-overview-stats").innerHTML = `
     <div class="stat-boxes" style="margin-bottom:0;">
@@ -6792,12 +6936,15 @@ function importAndPublishPdfExam() {
         db.customQuestions = [...allParsedQs, ...(db.customQuestions || []).filter(q => q.lesson_name !== lessonName)];
     }
 
+    const curPdfSem = getSelectedSemester();
     const examRecord = {
         exam_id: "EX_DOC_" + Date.now(),
         title,
         level: activeLevelTab,
         grade,
         subject,
+        school_year: getSelectedSchoolYear(),
+        semester: curPdfSem === "ALL" ? "HK2" : curPdfSem,
         target_classes: targetClasses,
         selected_lessons: [lessonName],
         duration_min: duration,
@@ -7077,12 +7224,15 @@ function saveExamFromTeacher() {
     const selectedLessons = Array.from(document.querySelectorAll(".chk-matrix-lesson:checked")).map(cb => cb.getAttribute("data-lesson"));
     const editId = document.getElementById("edit-exam-id").value;
 
+    const curSem = getSelectedSemester();
     const record = {
         exam_id: editId || ("EX_" + Date.now()),
         title,
         level: activeLevelTab,
         grade: document.getElementById("new-exam-grade").value,
         subject: document.getElementById("new-exam-subject").value,
+        school_year: getSelectedSchoolYear(),
+        semester: curSem === "ALL" ? (document.getElementById("new-exam-grade").value === "Khối 9" && document.getElementById("ai-exam-purpose")?.value === "tot_nghiep_9" ? "ON_THI_9" : "HK2") : curSem,
         target_classes: targetClasses,
         selected_lessons: selectedLessons,
         duration_min: Number(document.getElementById("new-exam-duration").value) || 45,
@@ -7129,6 +7279,7 @@ function renderTeacherExamsList() {
 
     const list = (db.exams || []).filter(ex => {
         if (ex.level !== activeLevelTab) return false;
+        if (!matchesActivePeriod(ex)) return false;
         if (gradeF && ex.grade !== gradeF) return false;
         if (subjF && ex.subject !== subjF) return false;
         return true;
@@ -7149,6 +7300,7 @@ function renderTeacherExamsList() {
                     <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
                         <span class="badge ${ex.level === "TIEU_HOC" ? "badge-primary-lvl" : "badge-info"}">${ex.level === "TIEU_HOC" ? "🎒 Tiểu học" : "📘 THCS"} • ${esc(ex.grade)}</span>
                         <span class="badge badge-ok">Môn ${esc(ex.subject)}</span>
+                        <span class="badge badge-purple">📅 ${esc(getSemesterLabel(inferItemSemester(ex)))}</span>
                         ${ex.grade === "Khối 9" ? `<span class="badge badge-warn">🎯 Ôn thi TN Lớp 9</span>` : ""}
                         ${ex.is_pdf_exam ? `<span class="badge badge-danger">📄 Đề PDF</span>` : ""}${Number(ex.p4_count) > 0 ? `<span class="badge badge-purple">✍️ Có viết đoạn AI</span>` : ""}
                     </div>
@@ -7535,7 +7687,7 @@ function renderTeacherBankList() {
 
 // --- Giám sát phòng thi & Bảng điểm thuộc cấp ---
 function populateMonitorAndResultsDropdowns() {
-    const levelExams = (db.exams || []).filter(e => e.level === activeLevelTab);
+    const levelExams = (db.exams || []).filter(e => e.level === activeLevelTab && matchesActivePeriod(e));
     const levelClasses = (db.classes || []).filter(c => c.level === activeLevelTab);
 
     const exOpts = `<option value="">-- Tất cả đề thuộc ${esc(getActiveLevelLabel(activeLevelTab))} --</option>`
@@ -7587,6 +7739,7 @@ function renderResultsTable() {
     const list = (db.submissions || []).filter(s => {
         const lvl = s.level || getClassLevelInfo(s.class_name).level;
         if (lvl !== activeLevelTab) return false;
+        if (!matchesActivePeriod(s)) return false;
         if (exF && s.exam_id !== exF) return false;
         if (clsF && s.class_name !== clsF) return false;
         return true;
@@ -7626,7 +7779,7 @@ function renderResultsTable() {
 
 function exportScoreboardToExcel() {
     if (!window.XLSX) return showToast("⚠️ Thư viện Excel đang tải, vui lòng thử lại!", true);
-    const list = (db.submissions || []).filter(s => (s.level || getClassLevelInfo(s.class_name).level) === activeLevelTab);
+    const list = (db.submissions || []).filter(s => (s.level || getClassLevelInfo(s.class_name).level) === activeLevelTab && matchesActivePeriod(s));
     if (!list.length) return showToast("⚠️ Chưa có dữ liệu điểm thuộc cấp này để xuất Excel!", true);
 
     const rows = list.map((s, idx) => ({
@@ -7662,10 +7815,13 @@ function saveTeacherReviewSchedule() {
 
     if (!studyDate || !topic) return showToast("⚠️ Vui lòng chọn ngày và nhập nội dung buổi ôn tập!", true);
 
+    const curTvSchSem = getSelectedSemester();
     const item = {
         sch_id: "SCH_TV_" + Date.now(),
         level: activeLevelTab,
         grade, subject,
+        school_year: getSelectedSchoolYear(),
+        semester: curTvSchSem === "ALL" ? "HK2" : curTvSchSem,
         class_name: className,
         study_date: studyDate,
         time_slot: timeSlot,
@@ -7683,7 +7839,7 @@ function saveTeacherReviewSchedule() {
 function renderTeacherScheduleList() {
     const area = document.getElementById("tv-schedule-list");
     if (!area) return;
-    const list = (db.reviewSchedules || []).filter(s => (s.level || "THCS") === activeLevelTab);
+    const list = (db.reviewSchedules || []).filter(s => (s.level || "THCS") === activeLevelTab && matchesActivePeriod(s));
     area.innerHTML = list.length ? list.map(s => `
         <div class="part-box" style="margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
             <div>
@@ -7707,10 +7863,13 @@ function saveStudyPlanItem() {
     const topic = document.getElementById("study-topic-title").value.trim();
     const summary = document.getElementById("study-summary-text").value.trim();
     if (!topic) return showToast("⚠️ Nhập tiêu đề tài liệu ôn tập!", true);
+    const curSpSem = getSelectedSemester();
     const item = {
         plan_id: "SP_" + Date.now(),
         level: activeLevelTab,
         grade, subject,
+        school_year: getSelectedSchoolYear(),
+        semester: curSpSem === "ALL" ? "HK2" : curSpSem,
         class_name: className,
         topic, summary,
         created_at: new Date().toLocaleDateString("vi-VN")
@@ -7726,7 +7885,7 @@ function saveStudyPlanItem() {
 
 function renderTeacherStudyList() {
     const area = document.getElementById("tv-study-list");
-    const list = (db.studyPlans || []).filter(p => (p.level || "THCS") === activeLevelTab);
+    const list = (db.studyPlans || []).filter(p => (p.level || "THCS") === activeLevelTab && matchesActivePeriod(p));
     area.innerHTML = list.length ? list.map(p => `
         <div class="part-box" style="margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
             <div>
